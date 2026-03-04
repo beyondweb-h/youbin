@@ -1,0 +1,40 @@
+let viewportW = window.innerWidth;
+  let viewportH = window.innerHeight;
+  // console.log(viewportW, viewportH);
+
+  // if(조건을 충족하면){실행한다}; << 조건문을 자알 써야해 << 만약 1280사이즈라면 실행한다 이면 rwd에서 적은 사이즈와 같은 사이즈로 적고 비교연산자는 한번만 사용해서 넣는다 ex) 뷰포트의 너비가 < 768 보다 작다면 (o) / 뷰포트의 너비가 <= 767 보다 작거나 같다면 (x 맞지만 사용안함 연산자는 한번만) 
+  if(viewportW < 768) {  // < 해당 이프문은 모바일 해상도 라면 이랑 적은것과 동일 
+    $(body).addClass("mo");
+  } else if(viewportW >= 768 && viewportW < 1280){ // 그 외의 조건인 viewportW >= 768 뷰포트가 768보다 크거나 같다면, && 그리고 viewportW < 1280 뷰포트가 1280보다 작은경우를 충족 했을때 (테블릿) 
+    $(body).addClass("tb");
+  } else { // 그리고 그 외의 경우에는 else만 작성 
+    $(body).addClass("pc");
+  }
+
+
+푸터 
+
+구조는?
+div > 블럭 3개 
+div.ft-info-wrap>div.ft-policy>a*3
+
+1번 박스 하나 개인정보~ > 플렉스를 쓰고 가로로 3가지를 나열  부모는 쫙 생성 
+
+div
+2번 박스 하나 주소
+
+dl.ft-info>div*3>dt+dd
+3번 박스 하나  전화팩스메일 > 플렉스를 쓰고 가로로 3가지를 나열  부모는 쫙 생성 
+이렇게 3개를 묶고
+
+얘는 4번
+4번 박스 하나 카피라이트 > 묶고 
+
+이렇게 2개를 묶고 
+
+얘가 2번 
+div.ft-qr>img
+큐알이랑 
+
+얘가 3번 
+탑 좌표는 만들고 포지션으로 생성 

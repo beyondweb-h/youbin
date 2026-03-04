@@ -1,0 +1,577 @@
+@charset 'utf-8';
+/* 1. 웹폰트 연결 */
+@import url('webfonts.css');
+
+/* 변수 */
+:root {
+    --primary-color: #003B83;
+    --primary-face: 'Lexend', 'Pretendard Variable', sans-serif;
+    --primary-font-color: #111;
+    --lt-font-color: #999;
+    --primary-linear-grd: linear-gradient(145deg, var(--primary-color) 15%, #051931 70%);
+    --google-icon: 'Material Symbols Rounded';
+    --speed: 0.3s;
+}
+
+/* 2. 초기화 */
+::selection{
+  background: var(--primary-color); 
+  color:#fff;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+*:after, *:before {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  font-size: 10px;
+}
+body {
+  background-color: #fff;
+  font-family: var(--primary-face);
+  font-size: 1.6rem;
+  color: var(--primary-font-color);
+  line-height: 1.6;
+  word-break: keep-all;  /* << 영어는 기본으로 킵 올 설정이 되어 있지만 한글은 한글자씩만 되서 한 단어씩 떨어질수 있게 잡아주는거 */
+}
+body:after { /*모달창(오버레이창)*/
+  display: none;
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #000;
+  opacity: 0.7;
+  content: '';
+  z-index: 100;
+}
+body.fixed { /*문서를 덮는 모달 창이 등장 했을때 아래의 문서 내용이 스크롤 되면 안됨*/
+  overflow: hidden;
+}
+body.fixed:after { /*모달창이 등장 */
+  display: block;
+}
+ol, ul {
+  list-style-type: none; 
+}
+a {
+  color: var(--primary-font-color);
+  text-decoration: none;
+}
+img, iframe, video {
+  vertical-align: middle;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+td, th {
+  border: 1px solid #ddd;
+  border-width: 0px 1px 1px 0px
+}
+td:last-child, th:last-child {
+  border-right-width: 0;
+}
+iframe {
+  border: 0;
+}
+input, button {
+  border: 0;
+  font-family: var(--primary-face);
+  font-size: 1em;
+  color: var(--primary-font-color);
+  background-color: transparent;
+  vertical-align: middle;
+}
+input:focus, button:focus {
+  outline: 0;
+}
+
+/* 3. 공용클래스 */
+.wrap { /* 사이트 공통 너비 */
+  max-width: 160rem;  /*pc사이즈의 최대 1920px 잡아준거*/
+  margin: 0 auto;
+  padding: 0 1.6rem;
+}
+.sound-only { 
+  position: absolute; 
+  left: -9999em;
+}
+.wh, .wh a {
+  color: #fff;  
+}
+.bk, .bk a {
+  color: #000;  
+}
+.primary-color, .primary-color a {
+  color: var(--primary-color);
+}
+.primary-bg-color {
+  background-color: var(--primary-color);
+  color: #fff;
+}
+.pretendard {
+  font-family: 'Pretendard Variable', sans-serif;
+}
+.round-box {
+  margin: 48px 0;
+  padding: 16px;
+  border-radius: 20px;
+  background-color: #fff;
+  box-shadow: 0 0 8px rgba(0,0,0,0.1);
+}
+.btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 48px;
+  padding: 0 10px;
+  border-radius: 24px;
+  color: #fff;
+  font-size: 0.85em;
+  font-weight: 600;
+  text-transform: capitalize; /*단어 앞글자만 대문자 처리*/
+  background-color: var(--primary-color);
+}
+.icon-btn:before, .icon-btn:after {
+  font-family: var(--google-icon);
+}
+
+/* 바로가기 버튼 */
+.btn-arrow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  font-size: 2rem;
+}
+.btn-arrow:before {
+  content: '\e315';
+  font-family: var(--google-icon);
+}
+.btn-blue {
+  background-color: var(--primary-color);
+  color: #fff;
+}
+.btn-wh {
+  background-color: rgba(255,255,255,0.5);
+  color: var(--primary-color);
+} 
+.btn-bk {
+  background-color: rgba(0,0,0,0.75);
+  color: #fff;
+}
+.btn-pause:before {
+  content: '\f137';
+  font-family: var(--google-icon);
+}
+.btn-small {
+  width: 3.2rem;
+  height: 3.2rem;
+}
+.btn-line {
+  border: 1px solid #fff;
+  color: #fff;
+}
+
+/* 4. 영역별 디자인 */
+/* 4.1 헤더 */
+#hd-header {
+  position: fixed;
+  left: 0;
+  top: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 6rem;
+  z-index: 100;
+}
+#hd-header a {
+  transition: var(--speed);
+}
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 0 0.8rem;
+}
+.logo {
+  width: 13rem;
+}
+.logo a {
+  display: block;
+  padding-top: 30%;
+  background: url('../images/logo.svg') left center / contain no-repeat;
+}
+#hd-gnb {
+  display: none;
+}
+
+/* GNB 디자인 */
+.hd-gnb {
+  display: flex;
+}
+.depth1 {
+  position: relative;
+  padding-top: 0.5rem;
+}
+.depth1 > a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 14rem;
+  height: 5rem;
+  padding-bottom: 0.5rem;
+}
+.depth1:hover > a {
+  color: var(--primary-color);
+}
+.depth2 {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: 100%;
+  width: 100%;
+  padding: 14% 12%;
+  border-radius: 1.3rem;
+  background-color: var(--primary-color);
+  font-size: 1.5rem;
+}
+.depth2 li {}
+.depth2 a {
+  display: block;
+  padding: 0.3rem 0;
+  color: #fff;
+  opacity: 0.3;
+}
+.depth2 a:hover {
+  opacity: 1;
+}
+
+
+
+/* 유틸메뉴 */
+.util-menu {
+  display: flex;
+  gap: 1rem;
+  font-size: 1.5rem;
+}
+.family-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 3.6rem;
+  padding: 0 2rem;
+  border-radius: 1.85rem;
+  background-color: var(--primary-color);
+  color: #fff;
+}
+.lang-wrap {
+  position: relative;
+}
+.lang-btn {
+  height: 100%;
+}
+.lang-btn:before {
+  display: flex;
+  align-items: center;
+  content: '\e894';
+  font-family: var(--google-icon);
+  font-size: 2.4rem;
+}
+.lang-list {
+  display: none;
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 5.4rem;
+  padding: 1rem;
+  border-radius: 1rem;
+  background-color: var(--primary-color);
+  text-align: center;
+  font-size: 1.4rem;
+  transform: translate(-50%, 0.8rem);
+}
+.lang-list li {}
+.lang-list a {
+  color: #fff;
+  opacity: 0.3;
+}
+.lang-list a:hover {
+  color: #fff;
+  opacity: 1;
+}
+.sitemap-btn {}
+.sitemap-btn:before {
+  display: flex;
+  align-items: center;
+  content: '\e5d2';
+  font-family: var(--google-icon);
+  font-size: 2.4rem;
+}
+
+
+/* 헤더가 다크모드일때 화이트로 변하게 하는 소스 class="dark-mode" */
+.dark-mode #hd-header {
+  color: #fff;
+}
+.dark-mode #hd-header a, .dark-mode #hd-header button {
+  color: #fff;  
+}
+.dark-mode #hd-header .logo a {
+  background-image: url(../images/logoWh.svg);
+}
+
+/* 헤더에 배경색과 그림자가 필요할때 class="bg"*/
+.bg #hd-header {
+  background-color: rgba(255,255,255,0.65);
+  box-shadow: 0 0.2rem 0.4rem rgba(0,0,0,0.15);
+}
+
+/* 헤더가 다크모드 일때 화이트로 변하면서 배경색이 검정이면서 그림자가 필요할때 class="dark-mode bg"*/
+.dark-mode.bg #hd-header {
+  background-color: rgba(0,0,0,0.25);
+  box-shadow: 0 0.2rem 0.4rem rgba(0,0,0,0.15);
+}
+
+/* 푸터 */
+#hd-footer {
+  padding: 4.8rem 0;
+  font-size: 0.9em;
+}
+.footer-container {}
+.ft-wrap {
+  position: relative;
+  /* display: flex;
+  justify-content: space-between; /*묶어둔 프레임 두개의 사이의 공간을 알아서 떨어지게 양끝에 붙게*/
+  /*align-items: flex-end;*/ /*교차축이 끝나는 지점에 붙음*/
+}
+.ft-info-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+.ft-policy {
+  display: flex;
+  align-items: center;  /*스스로 줄어드는 요소*/
+  font-weight: 500;
+}
+.ft-policy a:hover {
+  color: #111;
+  transition: 0.5s;
+}
+.ft-policy a {
+  position: relative;
+  padding: 0 1rem;
+  color: #999;
+}
+.ft-policy a:nth-child(2n+1) { /*앵커의 짝수 번호를 찾아주는거 or (even), 홀수는 = (2n+1) or (2n-1) or (odd), 3의 배수는 = (3n)*/
+  /* white-space: nowrap; */
+}
+.ft-policy a:first-child {
+  padding-left: 0;
+  color: #111;
+  font-weight: 700;
+}
+.ft-policy a:last-child:after {
+  display: none;
+}
+.ft-policy a:after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 0.2rem;
+  height: 1.4rem;
+  background-color: #ccc;
+  transform: translateY(-50%);
+}
+.company-addr {}
+.ft-info {
+  color: #999;
+}
+.ft-info a {
+  color: #999;
+}
+.ft-info div {
+  display: flex;
+  gap: 0.5rem;
+}
+.ft-info dt:after{
+  content: ' :';
+}
+.ft-info dd {}
+.ft-qr {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+}
+.ft-qr img {
+  width: 6.4rem;
+}
+.gototop {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 2rem;
+  background-color: #ddd;
+}
+.gototop:before { /*얘는 삿갓모양,콘텐트로 네모 만들어서 돌려주기*/
+  content: '';
+  position: absolute;
+  left: 50%;  /*이렇게 좌표 잡은건 아~ 가운데에 두려고 한거구나~ 트랜스폼 썻겠구나 하고 알아채자!*/
+  top: 50%;
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 0.2rem solid #fff;
+  border-width: 0.2rem 0.2rem 0 0;
+  transform: translate(-50%, calc(-50% - 0.3rem)) rotate(-45deg);  /* 좌표의 위치와 각도의 방향의 순서는 대칭일땐 상관없다! , 대칭이 아닐경우? 위치를 잡은 후 각도를 설정*/
+}
+.gototop:after { /*얘는 화살표의 직선 모양,*/
+  content: '';
+  position: absolute; /*포지션,왼,오,트렌스폼은 세트다!*/
+  left: 50%;
+  top: 50%;
+  width: 0.2rem;
+  height: 40%;
+  background-color: #fff;
+  transform: translate(-50%, -50%);
+}
+.gototop a {}
+.copy {
+  padding-top: 1.6rem;
+  color: #999;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* 전체메뉴 모바일 화이트박스 101번 */
+.whitebox {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: calc(100% - 4.8rem);
+  height: calc(100% - 4.8rem);
+  padding: 6rem 2rem 0;
+  background-color: #fff;
+  border-radius: 4.8rem;
+  z-index: 101;
+  opacity: 0;
+  transform: translate(-50%, calc(-50% - 100vh));
+  transition: 0.6s;
+}
+.sitemap.active, .family-site.active {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+}
+.close-btn {
+  position: absolute;
+  right: 2rem;
+  top: 2rem;
+  font-size: 3rem;
+}
+.close-btn:before {
+  content: '\e5cd';
+}
+
+/* 사이트맵 화이트 박스 */
+.sm-mo-gnb {}
+.sm-depth1 {
+  padding: 2rem;
+  margin: 2rem 0;
+  background-color: #f8f8f8;
+  border-radius: 1.2rem;
+}
+.last {
+  display: none;
+}
+.sm-depth1 > a {
+  display: block;
+  font-size: 2.8rem;
+  font-weight: 600;
+  line-height: 1;
+}
+.sm-depth2 {
+  display: none;
+  padding: 1.2rem 0 0;
+  font-size: 1.8rem;
+  font-weight: 300;
+}
+.sm-depth2 li {
+  display: inline-block;
+  padding-right: 1.2rem;
+  margin: 0.3rem 0;
+}
+.sm-depth2 a {
+  color: var(--lt-font-color);
+}
+
+/* 패밀리 사이트 화이트 박스 */
+
+.family-site {}
+.fm-mo-gnb {
+  display: flex;
+  flex-wrap: wrap;
+}
+.fm-dapth1 {
+  width: 100%;
+}
+.fm-dapth1 > a {
+  display: block;
+  padding: 1rem;
+  background-color: #f8f8f8;
+  border-radius: 1.2rem;
+  text-align: center;
+  font-weight: 600;
+  color: var(--primary-color);
+}
+.fm-dapth1:nth-child(2), .fm-dapth1:nth-child(3) {
+  width: 48%;
+}
+.fm-mo-gnb {
+  justify-content: space-between;
+  gap: 2%;
+}
+.fm-dapth2 {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+}
+.fm-dapth2 li {
+  width: 50%;
+  margin-bottom: 1.2rem;
+}
+.fm-dapth2 a {
+  display: block;
+  padding: 0.4rem 0;
+  line-height: 1;
+  text-align: center;
+  color: var(--lt-font-color);
+  font-size: 1.2rem;
+}
+.fm-dapth1 .fm-depth2:nth-child(2), .fm-dapth1 .fm-depth2:nth-child(3) {
+  display: flex;
+  flex-direction: column;
+}

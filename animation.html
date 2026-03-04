@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>애니메이션 현대첨단소재 Hyundai Advanced Materials</title>
+  <style>
+    * {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Poppins', 'Pretendard Variable', sans-serif;
+    }
+    .container, .container-under {
+      margin: 40px 0;
+      background-color: #ccc;
+      overflow: hidden;
+    }
+    .txt {
+      font-size: 86px;
+      font-weight: bold;
+      animation: mask-slogan-ani 4s infinite both;
+    }
+    .txt-under {
+      font-size: 16px;
+      font-weight: normal;
+      animation: mask-slogan-s-ani 4s infinite both;
+    }
+    .scroll {
+      position: fixed;
+      right: 100px;
+      bottom: 100px;
+      width: 100px;
+      height: 100px; 
+    }   
+    .emblum {
+      width: 100%;
+      height: 100%;
+      background: url(./images/scroll_down.svg) center center / contain no-repeat;
+      animation: rotate-ani 4s linear infinite;
+    }
+    .mouse {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 22px;
+      height: 40px;
+      border-radius: 11px;
+      /* 보더에 그레디언트적용: 각도 설정만 가능
+      그 외는 대부분 (위치이동,스케일 조절,애니메이션) 불가능, 배경이미지 처리와 다름, 반지름에 적용 불가능
+      함수라서 백그라운드 문법과 동일함
+
+      움직이지 않고 , 각지게 할 그레디언트 보더일때는 아래 문법 사용
+      border-image-sousce: liner-gradiant(각도(to top/bottom/left/right or deg), 시작 컬러 %, 마지막 컬러 %);
+      border-image-slice: 1; 
+      윗 소스의 숏핸드 문법 / 필요한 소스는 아래 두줄 
+      border: 2px solid transparent; 
+      border-image: linear-gradient(to bottom, red 0%, blue 100%) 1; 
+      */
+
+      /* 안쪽의 배경색이 지정되어도 상관없을때 (배경이 단색일때) 멀티풀 백그라운드 (다중 배경이미지 설계)
+
+      border: 2px solid transparent;
+      background-image: linear-gradient(to bottom, white 0%, white 100%), linear-gradient(to bottom, rgba(0, 59, 131,1) 50%, rgba(0, 59, 131,0.1) 51%);
+      background-clip: padding-box, border-box;
+      background-position: 0 -2px;
+      background-size: auto calc(200% + 8px);
+      */
+      transform: translate(-50%, -50%);
+    }
+    .mouse:before {  /* 마우스 안쪽 도형 = 마스크 */
+      position: absolute;
+      inset: 0; /*상하좌우를 0으로 잡은거, 가*세로를 100%로 설계한 것과 동일, 익스플로러는 지원안됨, 애니메이션은 좀 더 부드럽게 먹음 */
+      padding: 2px;
+      border-radius: inherit;
+      background-image: linear-gradient(to bottom, rgba(0, 59, 131,1) 50%, rgba(0, 59, 131,0.1) 51%);
+      background-size: auto 200%;
+      -webkit-mask: linear-gradient(red 0 0) content-box, linear-gradient(red 0 0); /* < 과거 크롬,사파리가 지원 받는 문법(-webkit) 구형 브라우저 미리 대응 해줘야해서 들어가야함 */
+      mask: linear-gradient(red 0 0) content-box, linear-gradient(red 0 0);
+      -webkit-mask-composite: xor; /* < 과거 크롬,사파리가 지원 받는 문법(-webkit) 구형 브라우저 미리 대응 해줘야해서 들어가야함  */
+      mask-composite: exclude;
+      animation: mouse-line-ani 1s alternate infinite; 
+      content: '';
+    }
+    .mouse:after { /* 동그라미 위아래 마이크로 모션 */
+      position: absolute;
+      left: 50%;
+      top: 15%;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      content: '';
+      background-color: rgb(0, 59, 131);
+      transform: translateX(-50%);
+      animation: mause-dot-ani 1s;
+      animation-direction: alternate; /* 왕복 */
+      animation-iteration-count: infinite; /* 왕복 횟수 4 기입시 =2번 반복 */
+    }
+
+    /* 애니메이션 */
+    @keyframes mask-slogan-ani {
+      from { transform: translateY(100%); opacity: 0; }
+      25% { transform: translateY(0); opacity: 1; }
+      75% { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(100%); opacity: 0; }
+    }
+    @keyframes mask-slogan-s-ani {
+      from { transform: translateY(100%); opacity: 0; }
+      25% { transform: translateY(100%); opacity: 0; }
+      50% { transform: translateY(0); opacity: 1; }
+      75% { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(100%); opacity: 0; }
+    }
+    @keyframes rotate-ani {
+      from {transform: rotate(0deg);}
+      to {transform: rotate(360deg);}
+    }
+    @keyframes mause-dot-ani {
+      from {top: 70%; width: 4px; height: 4px; opacity: 0;}
+      to {top: 15%; width: 8px; height: 8px; opacity: 1;}
+    }
+    @keyframes mouse-line-ani {
+      from {background-position: 0 -2px;}
+      to {background-position: 0 calc(100% + 2px);}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="txt">Creating New Future</div>
+  </div>
+  <div class="container-under">
+    <div class="txt-under">무한한 가능성으로 새로운 미래를 만듭니다.</div>
+  </div>
+  <div class="scroll">
+    <div class="emblum"></div>
+    <div class="mouse"></div>
+  </div>
+</body>
+</html>
